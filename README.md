@@ -17,250 +17,205 @@
 
 ---
 
-## 1. Project Overview
 
-Welcome to my **PowerShell – 10 Days: Zero to Hero** learning challenge.
 
-This project documents my practical journey of developing PowerShell skills for Windows Server administration, IT operations, troubleshooting, and automation.
+ 1. Project Overview
 
-The main objective is to strengthen my ability to manage Windows environments through PowerShell commands and scripts rather than relying entirely on graphical interfaces.
+Welcome to my PowerShell – 10 Days: Zero to Hero learning challenge.
 
-Throughout this challenge, I will work with practical scenarios, hands-on labs, documentation, and automation tasks.
+This repository documents my practical journey of developing PowerShell skills for Windows Server administration, IT operations, troubleshooting, and automation.
 
-**Primary Focus:**
-- Windows Server Administration
-- Active Directory Management
-- DNS and DHCP Administration
-- File System and NTFS Permissions
-- Network Administration
-- PowerShell Remoting
-- PowerShell Scripting and Automation
+The challenge focuses on using PowerShell commands and scripts to manage Windows environments, automate administrative tasks, and solve practical system administration problems.
 
 ## 2. Project Objectives
 
 - Develop practical PowerShell administration skills.
 - Automate repetitive Windows administration tasks.
-- Manage Active Directory users and groups.
-- Monitor and troubleshoot Windows Server environments.
-- Understand PowerShell scripting concepts.
-- Build reusable scripts for real-world IT scenarios.
-- Document practical work through GitHub.
+- Manage Active Directory users, groups, and Organizational Units.
+- Administer DNS and Windows Server services.
+- Manage files, folders, and NTFS permissions.
+- Monitor and troubleshoot Windows environments.
+- Build reusable PowerShell functions and scripts.
+- Document practical work using GitHub.
 
 ## 3. 10-Day Learning Roadmap
 
-| Day | Topic | Focus |
+| Day | Topic | Main Focus |
 |---|---|---|
-| 01 | PowerShell Fundamentals | Commands, versions, help and execution policy |
-| 02 | Objects, Pipelines & Filtering | Objects, Where-Object, Select-Object and Sort-Object |
-| 03 | File System & NTFS Permissions | Files, folders, ACLs and permissions |
+| 01 | PowerShell Fundamentals | Commands, versions, help, and execution policy |
+| 02 | Objects, Pipelines & Filtering | Objects, pipelines, filtering, and sorting |
+| 03 | File System & NTFS Permissions | File management, ACLs, and permissions |
 | 04 | Processes, Services & Event Logs | Monitoring and troubleshooting |
-| 05 | Network Administration | IP, DNS, connectivity and network adapters |
-| 06 | Active Directory Automation | Users, groups and organizational units |
-| 07 | DNS, DHCP & Windows Server Management | Server administration |
-| 08 | PowerShell Remoting | Remote server management |
-| 09 | Advanced PowerShell Scripting | Variables, functions, loops and error handling |
-| 10 | Real-World Automation Project | Practical System Administration project |
+| 05 | Network Administration | IP configuration, DNS resolution, and connectivity |
+| 06 | Active Directory Automation | Users, groups, and Organizational Units |
+| 07 | DNS Administration | DNS zones, records, troubleshooting, and backup |
+| 08 | PowerShell Remoting | WinRM, remote sessions, and remote commands |
+| 09 | Advanced PowerShell Scripting | Variables, loops, functions, and error handling |
+| 10 | Department Setup Automation | Complete Windows Server automation project |
 
-## 4. Skills Demonstrated
+**Challenge Status: Completed**
 
-The following skills are the main learning targets of this challenge. Their completion will be documented through practical evidence.
+## 4. Skills Practiced
 
 - PowerShell command-line administration
-- Windows Server management
-- Active Directory administration
-- DNS and DHCP management
-- NTFS permissions management
+- Windows Server 2022 administration
+- Active Directory management
+- DNS administration
+- File and NTFS permissions management
 - Network troubleshooting
 - Windows Services and Process monitoring
-- Event Log analysis
+- Windows Event Log analysis
 - PowerShell Remoting
-- Scripting and task automation
+- PowerShell functions and scripting
+- Administrative task automation
+- Logging and report generation
 
-## 5. Practical Labs & Documentation
+## 5. Practical Labs
 
-Each day includes theoretical notes, PowerShell commands, practical exercises, and screenshots.
+Each day contains practical exercises and documented results.
 
 ### Day 01 – PowerShell Fundamentals
 
-**Topics Covered:**
-- PowerShell architecture and versions
-- Cmdlet naming conventions (Verb-Noun)
+- PowerShell versions and system information
+- Cmdlet naming conventions
 - Get-Command and Get-Help
-- System information
 - Windows Services
 - Process management
-- Execution Policy
-
-**Practical Commands:**
-
-```powershell
-$PSVersionTable
-
-Get-ComputerInfo |
-Select-Object CsName, WindowsProductName, WindowsVersion
-
-Get-Service
-
-Get-Process
-```
-
-**Screenshots:**
-
-| Practical Lab | Screenshot |
-|---|---|
-| PowerShell Version | lab1-version.png |
-| System Information | lab1-sysinfo.png |
-| Windows Services | lab1-service.png |
-| Process Management | lab1-process.png |
-
-**Documentation:** [Day 01 – PowerShell Fundamentals](Days/Day-01-Fundamentals/README.md)
-
-**Status:** In Progress
-
----
 
 ### Day 02 – Objects, Pipelines & Filtering
 
-Topics:
-- PowerShell Objects
-- Pipeline operations
-- Where-Object
+- PowerShell objects
+- Get-Member
 - Select-Object
+- Where-Object
 - Sort-Object
-- Measure-Object
-- ForEach-Object
-
-**Status:** Planned
-
----
 
 ### Day 03 – File System & NTFS Permissions
 
-Topics:
-- File and directory management
-- New-Item, Copy-Item and Move-Item
+- Creating files and directories
+- Copying and moving files
 - Get-Acl and Set-Acl
 - NTFS permissions
 
-**Status:** Planned
-
----
-
 ### Day 04 – Processes, Services & Event Logs
 
-Topics:
-- Process monitoring
-- Windows Services
-- Service troubleshooting
-- Event Viewer with PowerShell
-- Get-WinEvent
-
-**Status:** Planned
-
----
+- Process management
+- Windows Service management
+- Event Log analysis
+- System monitoring
 
 ### Day 05 – Network Administration
 
-Topics:
 - IP configuration
-- Network adapters
 - DNS resolution
-- Connectivity testing
-- Network troubleshooting
-
-**Status:** Planned
-
----
+- Network connectivity testing
+- Network adapter monitoring
 
 ### Day 06 – Active Directory Automation
 
-Topics:
 - Active Directory PowerShell module
 - User management
 - Group management
-- Organizational Units
-- User account administration
+- Organizational Unit management
 
-**Status:** Planned
+### Day 07 – DNS Administration
 
----
-
-### Day 07 – DNS, DHCP & Windows Server Management
-
-Topics:
-- DNS administration
-- DNS records
-- DHCP scopes and leases
-- Windows Server administration
-
-**Status:** Planned
-
----
+- DNS zone management
+- DNS resource records
+- DNS troubleshooting
+- DNS client cache
+- DNS zone export
 
 ### Day 08 – PowerShell Remoting
 
-Topics:
-- WinRM fundamentals
-- Remote PowerShell sessions
+- WinRM configuration and verification
+- Test-WSMan
 - Enter-PSSession
 - Invoke-Command
-- Remote server administration
-
-**Status:** Planned
-
----
+- Remote administration
 
 ### Day 09 – Advanced PowerShell Scripting
 
-Topics:
 - Variables and data types
+- Arrays
 - Conditional statements
-- Loops
+- For and While loops
 - Functions
 - Error handling
-- Reusable scripts
 
-**Status:** Planned
+### Day 10 – Department Setup Automation
 
----
+The final project combines PowerShell scripting and Windows Server administration into one practical automation workflow.
 
-### Day 10 – Real-World Automation Project
+**Project Configuration:**
 
-The final day will combine the skills developed throughout the challenge into a practical Windows Server administration project.
+| Setting | Value |
+|---|---|
+| Domain | Abdirhman.local |
+| Department | Finance |
+| Base Folder | C:\CompanyData |
+| Department Folder | C:\CompanyData\Finance |
+| Input Source | Users.csv |
+| Security Group | GG_Finance_Modify |
+| Environment | Windows Server 2022 |
 
-The final project will be selected based on the labs completed during the challenge.
+**Project Features:**
 
-**Planned Deliverables:**
-- PowerShell automation script
-- Practical demonstration
-- Execution results
-- Screenshots
-- Technical documentation
+1. Validate CSV input and configuration.
+2. Create and manage Active Directory Organizational Units.
+3. Create a department security group.
+4. Create users from CSV input.
+5. Add users to the department group.
+6. Create the department folder.
+7. Configure NTFS Modify permissions.
+8. Generate project logs and a department report.
+9. Execute the workflow through a main controller script.
+10. Verify the final configuration.
 
-**Status:** Planned
+## 6. Final Project Results
 
----
+The Department Setup Automation project was executed and verified in my Windows Server 2022 lab.
 
-## 6. Final Project
+| Verification | Result |
+|---|---|
+| Input validation | Successful |
+| Active Directory users | 3 |
+| Security group members | 3 |
+| Department folder | Created |
+| NTFS group permission | Modify |
+| Report generation | Successful |
+| Main controller script | Completed |
 
-At the end of this challenge, I will develop a practical PowerShell automation project focused on Windows Server administration.
+**Execution Result:**
 
-The project will demonstrate how PowerShell can simplify repetitive administrative tasks, improve efficiency, and support system management.
+```text
+=== DEPARTMENT SETUP AUTOMATION ===
 
-The final implementation and results will be documented here after completion.
+[1] Validating input...
+Validation successful.
+
+[2] Configuring Active Directory...
+
+[3] Processing department users...
+
+[4] Configuring department folder...
+
+[5] Generating department report...
+
+=== PROJECT COMPLETED ===
+```
 
 ## 7. Tools & Technologies
 
 | Technology | Purpose |
 |---|---|
-| Windows Server 2022 | Server Administration |
-| Windows PowerShell 5.1 | PowerShell Administration |
-| VMware Workstation Pro | Virtual Lab Environment |
-| Windows 11 | Client Environment |
-| Active Directory | Identity and Access Management |
-| DNS | Name Resolution |
-| DHCP | IP Address Management |
-| GitHub | Documentation and Version Control |
+| Windows Server 2022 | Server administration |
+| Windows PowerShell 5.1 | Scripting and automation |
+| VMware Workstation Pro | Virtual lab environment |
+| Windows 11 | Client environment |
+| Active Directory | Identity and access management |
+| DNS | Name resolution |
+| GitHub | Documentation and project version control |
 
 ## 8. Repository Structure
 
@@ -271,47 +226,43 @@ PowerShell-10Days-ZeroToHero/
 │
 ├── Days/
 │   ├── Day-01-Fundamentals/
-│   │   ├── README.md
-│   │   └── Commands.ps1
-│   │
 │   ├── Day-02-Objects-Pipelines/
 │   ├── Day-03-FileSystem-NTFS/
 │   ├── Day-04-Processes-Services-Logs/
 │   ├── Day-05-Network-Administration/
 │   ├── Day-06-Active-Directory/
-│   ├── Day-07-DNS-DHCP/
+│   ├── Day-07-DNS-Administration/
 │   ├── Day-08-PowerShell-Remoting/
 │   ├── Day-09-Advanced-Scripting/
-│   └── Day-10-Automation-Project/
+│   └── Day-10-Final-Project/
+│       ├── README.md
+│       ├── Scripts/
+│       │   ├── Main.ps1
+│       │   └── Modules/
+│       │       ├── ActiveDirectory.ps1
+│       │       ├── Reporting.ps1
+│       │       └── Validation.ps1
+│       ├── Input/
+│       │   └── Users.csv
+│       ├── Reports/
+│       └── Screenshots/
 │
 └── Screenshots/
-    ├── Day-01/
-    ├── Day-02/
-    ├── Day-03/
-    ├── Day-04/
-    ├── Day-05/
-    ├── Day-06/
-    ├── Day-07/
-    ├── Day-08/
-    ├── Day-09/
-    └── Day-10/
 ```
 
 ## 9. Learning Philosophy
 
 **Learn by doing. Document every lab. Build practical skills.**
 
-This repository represents my commitment to continuous learning and professional development in System Administration and IT Automation.
+This challenge represents my commitment to continuous learning and professional development in System Administration and IT Automation.
 
-Every command, script, and practical exercise is an opportunity to improve my technical knowledge.
+Completing these practical exercises has helped me strengthen my understanding of PowerShell and its role in Windows Server administration.
 
 ---
 
-**Project:** PowerShell – 10 Days: Zero to Hero
-
-**Focus:** System Administration & Automation
-
-**Platform:** Windows Server 2022
-
+**Project:** PowerShell – 10 Days: Zero to Hero  
+**Focus:** System Administration & Automation  
+**Platform:** Windows Server 2022  
 **Author:** Abdirahman Abdulahi Kasim
 
+Learn • Practice • Automate • Improve
