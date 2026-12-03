@@ -1,0 +1,340 @@
+# Day 10: Complete PowerShell Automation Project – Department Setup Automation
+
+## Overview
+
+On Day 10, I completed a practical PowerShell automation project focused on automating department setup in a Windows Server 2022 Active Directory environment.
+
+The project, **Department Setup Automation**, was designed to simplify the process of creating and configuring a department by using PowerShell, Active Directory, CSV input, NTFS permissions, logging, and automated reporting.
+
+The project was tested using the Finance department in the `Abdirhman.local` domain.
+
+The main goal was to combine the PowerShell skills developed throughout this 10-day challenge into one practical System Administration project.
+
+## Project Objectives
+
+- Validate department configuration and CSV input.
+- Create and manage Active Directory Organizational Units (OUs).
+- Create department security groups.
+- Import users from a CSV file.
+- Create Active Directory user accounts.
+- Add users to the appropriate security group.
+- Create department folders.
+- Configure NTFS permissions.
+- Generate project logs and reports.
+- Automate the workflow using a Main Controller Script.
+
+## Project Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows Server 2022 |
+| PowerShell Version | 5.1 |
+| Domain | Abdirhman.local |
+| Department | Finance |
+| Security Group | GG_Finance_Modify |
+| Base Folder | C:\CompanyData |
+| User Input | CSV File |
+| Virtualization | VMware Workstation |
+
+## Project Directory Structure
+
+```text
+C:\Day10-DepartmentSetup
+│
+├── Input
+│   └── Users.csv
+│
+├── Scripts
+│   ├── Modules
+│   │   ├── Validation.ps1
+│   │   ├── ActiveDirectory.ps1
+│   │   └── Reporting.ps1
+│   │
+│   └── Main.ps1
+│
+├── Logs
+│   └── Day10-Project.log
+│
+├── Reports
+│   └── Department-Report.txt
+│
+└── Screenshots
+```
+
+## CSV User Input
+
+The project uses a CSV file to provide department user information.
+
+File: `Input\Users.csv`
+
+```csv
+FirstName,LastName,Username,Department,Title
+Ahmed,Ali,ahmed.ali,Finance,Accountant
+Mohamed,Hassan,mohamed.hassan,Finance,Finance Officer
+Amina,Abdi,amina.abdi,Finance,Assistant
+```
+
+## Hands-on Practical Exercises
+
+### Lab 1 – Input Validation
+
+Created a validation function to check the CSV file, required columns, empty fields, username format, duplicate usernames, department information, and domain availability.
+
+```powershell
+$Result = Test-DepartmentInput `
+    -CsvPath $CsvPath `
+    -Domain "Abdirhman.local" `
+    -DepartmentName "Finance" `
+    -BaseFolder "C:\CompanyData"
+
+$Result
+```
+
+The validation test returned:
+
+```text
+IsValid    : True
+Domain     : Abdirhman.local
+Department : Finance
+BaseFolder : C:\CompanyData
+UserCount  : 3
+Errors     : {}
+```
+
+### Lab 2 – Active Directory OU and Group Management
+
+Created the department Organizational Unit and security group inside the Day10-Lab OU.
+
+```powershell
+New-Day10LabOU
+
+New-DepartmentOU -DepartmentName "Finance"
+
+New-DepartmentGroup -DepartmentName "Finance"
+```
+
+Security group configuration:
+
+```text
+Group Name     : GG_Finance_Modify
+Group Category : Security
+Group Scope    : Global
+Department     : Finance
+```
+
+### Lab 3 – CSV-Based Active Directory User Provisioning
+
+Imported user information from the CSV file and automated Active Directory user creation.
+
+```powershell
+$Users = Import-Csv "C:\Day10-DepartmentSetup\Input\Users.csv"
+
+foreach ($User in $Users) {
+
+    $ExistingUser = Get-ADUser `
+        -Filter "SamAccountName -eq '$($User.Username)'"
+
+    if ($ExistingUser) {
+        Write-Host "$($User.Username) already exists. Skipping."
+        continue
+    }
+
+    # Create new users when they do not already exist.
+}
+```
+
+The completed user provisioning function also handles temporary passwords and adds newly created users to the department security group.
+
+### Lab 4 – Department Folder and NTFS Permissions
+
+Created the Finance department folder:
+
+```powershell
+New-Item `
+    -Path "C:\CompanyData\Finance" `
+    -ItemType Directory `
+    -Force
+```
+
+Configured Modify permissions for the department security group:
+
+```powershell
+$Acl = Get-Acl "C:\CompanyData\Finance"
+
+$Rule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+    "GG_Finance_Modify",
+    "Modify",
+    "ContainerInherit,ObjectInherit",
+    "None",
+    "Allow"
+)
+
+$Acl.SetAccessRule($Rule)
+
+Set-Acl -Path "C:\CompanyData\Finance" -AclObject $Acl
+```
+
+The existing SYSTEM, Administrators, and other inherited permissions were retained.
+
+### Lab 5 – Logging and Automated Reporting
+
+Created reusable reporting functions to record project events and generate a department setup report.
+
+```powershell
+Write-ProjectLog `
+    -Message "Finance department setup completed" `
+    -Level "SUCCESS"
+
+New-DepartmentReport -DepartmentName "Finance"
+```
+
+Generated report:
+
+```text
+DEPARTMENT SETUP AUTOMATION
+===========================
+
+Department: Finance
+Domain: Abdirhman.local
+
+Active Directory Users: 3
+Security Group: GG_Finance_Modify
+Group Members: 3
+
+Department Folder: C:\CompanyData\Finance
+Folder Exists: True
+
+Report Generated: 12/02/2026
+```
+
+Output files:
+
+- `Reports\Department-Report.txt`
+- `Logs\Day10-Project.log`
+
+### Lab 6 – Main Controller Script
+
+Combined the project modules into one Main Controller Script.
+
+The controller coordinates:
+
+1. Module loading.
+2. Input validation.
+3. Active Directory configuration.
+4. User provisioning.
+5. Department folder creation.
+6. NTFS permission configuration.
+7. Report generation.
+8. Project logging and error handling.
+
+Run the complete automation:
+
+```powershell
+& "C:\Day10-DepartmentSetup\Scripts\Main.ps1"
+```
+
+The actual execution completed successfully:
+
+```text
+=== DEPARTMENT SETUP AUTOMATION ===
+
+[1] Validating input...
+Validation successful.
+
+[2] Configuring Active Directory...
+Day10-Lab OU already exists.
+Finance OU already exists.
+GG_Finance_Modify already exists.
+
+[3] Processing department users...
+ahmed.ali already exists. Skipping.
+mohamed.hassan already exists. Skipping.
+amina.abdi already exists. Skipping.
+
+[4] Configuring department folder...
+
+[5] Generating department report...
+Department report generated:
+C:\Day10-DepartmentSetup\Reports\Department-Report.txt
+
+=== PROJECT COMPLETED ===
+```
+
+## Final Verification
+
+After executing the Main Controller Script, I verified the Active Directory users, security group membership, and NTFS permissions.
+
+**Active Directory Users**
+
+```powershell
+Get-ADUser -Filter * `
+-SearchBase "OU=Finance,OU=Day10-Lab,DC=Abdirhman,DC=local" |
+Measure-Object
+```
+
+Result:
+
+```text
+Count : 3
+```
+
+**Security Group Members**
+
+```powershell
+Get-ADGroupMember "GG_Finance_Modify" |
+Measure-Object
+```
+
+Result:
+
+```text
+Count : 3
+```
+
+**NTFS Permission Verification**
+
+```powershell
+(Get-Acl "C:\CompanyData\Finance").Access |
+Format-Table IdentityReference, FileSystemRights, AccessControlType
+```
+
+The `GG_Finance_Modify` group was verified with Modify permission.
+
+## Skills Practiced
+
+- PowerShell automation and scripting
+- Functions and reusable modules
+- CSV data processing
+- Input validation
+- Active Directory administration
+- Organizational Unit management
+- Security group management
+- User account provisioning
+- NTFS permission management
+- Logging and automated reporting
+- Try/Catch error handling
+- Main Controller Script development
+- Project testing and verification
+
+## Tools & Technologies
+
+- Windows Server 2022
+- PowerShell 5.1
+- Active Directory Domain Services
+- Active Directory PowerShell Module
+- NTFS File System Permissions
+- CSV
+- VMware Workstation
+- Notepad
+
+## Project Progress
+
+Day 10 marks the completion of my PowerShell 10 Days: Zero to Hero challenge.
+
+Throughout this challenge, I progressed from basic PowerShell commands to building a practical department setup automation project.
+
+This final project brought together PowerShell scripting, Active Directory administration, CSV processing, NTFS permissions, logging, and reporting into one automated workflow.
+
+**10 Days. 10 Practical Learning Sessions. One Complete Automation Project.**
+
+**Learning by doing. Progress through practice.**
