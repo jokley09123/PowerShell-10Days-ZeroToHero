@@ -4,7 +4,6 @@
   <img src="Screenshots/Project-Banner.png" alt="PowerShell 10 Days: Zero to Hero" width="100%" />
 </p>
 
-# PowerShell – 10 Days: Zero to Hero
 <p align="center">
   <strong>Learn • Practice • Automate • Improve</strong>
 </p>
