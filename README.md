@@ -1,10 +1,10 @@
 # PowerShell – 10 Days: Zero to Hero
 
-![PowerShell 10 Days Zero to Hero](Screenshots/Project-Banner.png)
-
 <p align="center">
-  <strong>Learn • Practice • Automate • Improve</strong>
+  <img src="Screenshots/Project-Banner.png" alt="PowerShell 10 Days: Zero to Hero" width="100%" />
 </p>
+
+# PowerShell – 10 Days: Zero to Hero
 
 <p align="center">
   <img src="https://img.shields.io/badge/Challenge-10%20Days-blue" />
