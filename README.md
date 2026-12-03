@@ -21,11 +21,11 @@
 
   # 1. Project Overview
 
- # Welcome to my PowerShell – 10 Days: Zero to Hero learning challenge.
+  Welcome to my PowerShell – 10 Days: Zero to Hero learning challenge.
 
 This repository documents my practical journey of developing PowerShell skills for Windows Server administration, IT operations, troubleshooting, and automation.
 
-# The challenge focuses on using PowerShell commands and scripts to manage Windows environments, automate administrative tasks, and solve practical system administration problems.
+ The challenge focuses on using PowerShell commands and scripts to manage Windows environments, automate administrative tasks, and solve practical system administration problems.
 
 ## 2. Project Objectives
 
