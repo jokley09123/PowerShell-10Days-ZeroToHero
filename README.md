@@ -5,12 +5,15 @@
 </p>
 
 # PowerShell – 10 Days: Zero to Hero
+<p align="center">
+  <strong>Learn • Practice • Automate • Improve</strong>
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Challenge-10%20Days-blue" />
   <img src="https://img.shields.io/badge/Platform-Windows%20Server%202022-0078D4" />
   <img src="https://img.shields.io/badge/Focus-System%20Administration-success" />
-  <img src="https://img.shields.io/badge/Status-In%20Progress-orange" />
+  <img src="https://img.shields.io/badge/Status-Completed-brightgreen" />
 </p>
 
 ---
